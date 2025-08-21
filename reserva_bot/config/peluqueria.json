@@ -1,0 +1,20 @@
+{
+  "nombre": "Peluquería Elegancia",
+  "direccion": "Calle Mayor 123, Valladolid",
+  "telefono": "+34 600 111 222",
+  "horarios": {
+    "lunes-viernes": "10:00-20:00",
+    "sabado": "10:00-14:00",
+    "domingo": "cerrado"
+  },
+  "normas": [
+    "Las reservas deben hacerse con al menos 2 horas de antelación.",
+    "Se permite cancelar sin coste hasta 12 horas antes.",
+    "Si el cliente llega más de 15 minutos tarde, la cita puede ser cancelada."
+  ],
+  "servicios": [
+    { "nombre": "Corte de pelo", "duracion": 30, "precio": 15.0 },
+    { "nombre": "Peinado", "duracion": 45, "precio": 20.0 },
+    { "nombre": "Coloración", "duracion": 90, "precio": 45.0 }
+  ]
+}

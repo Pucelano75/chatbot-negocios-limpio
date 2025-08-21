@@ -42,8 +42,14 @@ def init_db():
         step TEXT,
         data_json TEXT
     )""")
+    # Nueva tabla para guardar negocio por usuario
+    cursor.execute("""CREATE TABLE IF NOT EXISTS user_business (
+        phone TEXT PRIMARY KEY,
+        negocio TEXT
+    )""")
     conn.commit()
 
+# Clientes y reservas
 def get_or_create_client(name, phone):
     cursor.execute("SELECT id FROM clients WHERE phone=?", (phone,))
     r = cursor.fetchone()
@@ -73,20 +79,22 @@ def get_client_phone(client_id):
     r = cursor.fetchone()
     return r[0] if r else None
 
+# Negocios y servicios
 def get_business(business_id):
     cursor.execute("SELECT id, name, owner_phone FROM businesses WHERE id=?", (business_id,))
     r = cursor.fetchone()
     if not r:
         return None
-    return {'id':r[0], 'name':r[1], 'owner_phone':r[2]}
+    return {'id': r[0], 'name': r[1], 'owner_phone': r[2]}
 
 def get_service(service_id):
     cursor.execute("SELECT id, name, duration_minutes FROM services WHERE id=?", (service_id,))
     r = cursor.fetchone()
     if not r:
         return None
-    return {'id':r[0], 'name':r[1], 'duration_minutes':r[2]}
+    return {'id': r[0], 'name': r[1], 'duration_minutes': r[2]}
 
+# Conversaciones
 def get_convo(phone):
     cursor.execute("SELECT id, step, data_json FROM convo_state WHERE phone=?", (phone,))
     r = cursor.fetchone()
@@ -105,3 +113,21 @@ def set_convo(phone, step, data):
 def clear_convo(phone):
     cursor.execute("DELETE FROM convo_state WHERE phone=?", (phone,))
     conn.commit()
+
+# NUEVO: negocio por usuario
+def set_negocio_usuario(phone, negocio):
+    if get_negocio_usuario(phone):
+        cursor.execute("UPDATE user_business SET negocio=? WHERE phone=?", (negocio, phone))
+    else:
+        cursor.execute("INSERT INTO user_business (phone, negocio) VALUES (?, ?)", (phone, negocio))
+    conn.commit()
+
+def get_negocio_usuario(phone):
+    cursor.execute("SELECT negocio FROM user_business WHERE phone=?", (phone,))
+    r = cursor.fetchone()
+    return r[0] if r else None
+
+# Opcional: crear servicio si no existe
+def get_or_create_service(servicio, negocio_nombre):
+    # Para simplificar, aquí podrías mapear servicios a un ID único o guardarlo en DB si quieres
+    return 1
