@@ -42,11 +42,15 @@ def init_db():
         step TEXT,
         data_json TEXT
     )""")
-    # Nueva tabla para guardar negocio por usuario
     cursor.execute("""CREATE TABLE IF NOT EXISTS user_business (
         phone TEXT PRIMARY KEY,
         negocio TEXT
     )""")
+
+    # Insertar negocio por defecto si no existe
+    cursor.execute("SELECT id FROM businesses WHERE name=?", ("Peluquería Elegancia",))
+    if not cursor.fetchone():
+        cursor.execute("INSERT INTO businesses (name, owner_phone) VALUES (?, ?)", ("Peluquería Elegancia", "+34 600 111 222"))
     conn.commit()
 
 # Clientes y reservas

@@ -175,6 +175,8 @@ async def whatsapp_webhook(From: str = Form(...), Body: str = Form(...)):
         whatsapp.send_whatsapp(phone, f"Claro 👍. ¿Qué servicio te interesa? (ej: {', '.join(s['nombre'] for s in negocio_data['servicios'])})")
         return PlainTextResponse("ok")
 
-    # Mensaje genérico
-    whatsapp.send_whatsapp(phone, "No entendí tu mensaje 😅. ¿Quieres reservar un servicio o preguntar algo?")
+    # Mensaje genérico o pregunta
+    intent = ia.detect_intent(text)
+    answer = ia.generate_answer(intent, text, negocio_data)
+    whatsapp.send_whatsapp(phone, answer)
     return PlainTextResponse("ok")
